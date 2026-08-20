@@ -1,0 +1,3 @@
+import {notFound} from "next/navigation";import CategoryPage from "@/components/CategoryPage";import {chairs,products} from "@/components/data";
+export function generateStaticParams(){return chairs.map(c=>({category:c.slug}))}
+export default async function ChairCategory({params}:{params:Promise<{category:string}>}){const {category}=await params;const cat=chairs.find(c=>c.slug===category);if(!cat)notFound();return <CategoryPage title={cat.title} subtitle={`Browse ${cat.title.toLowerCase()} designed to complement sofas and complete living spaces.`} items={products.slice(4,8)} crumb="Home / Chairs"/>}
